@@ -6,7 +6,7 @@
 #    By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/25 14:54:32 by dabierma          #+#    #+#              #
-#    Updated: 2024/11/25 15:08:06 by dabierma         ###   ########.fr        #
+#    Updated: 2024/12/03 10:50:38 by dabierma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,10 +14,10 @@ CC = gcc
 CFLAGS = -Wall -Werror -Wextra
 LIBFT_DIR = ./libft
 LIBFT = $(LIBFT_DIR)/libft.a
-INCLDUES = -I$(LIBFT_DIR) -Imain_program
-SRC = main_program/checker.c
+INCLDUES = -I$(LIBFT_DIR) -Ipush_swap
+SRC = push_swap/push_swap.c
 OBJ = $(SRC:.c=.o)
-NAME = main_program/checker
+NAME = push_swap/push_swap
 
 # Target
 all: $(LIBFT) $(NAME)
