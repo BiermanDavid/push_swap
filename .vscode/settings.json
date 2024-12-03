@@ -1,6 +1,7 @@
 {
 	"files.associations": {
 		"utility": "c",
-		"memory": "c"
+		"memory": "c",
+		"algorithm": "c"
 	}
 }
