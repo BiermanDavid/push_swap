@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 15:05:28 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/03 11:29:59 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/03 12:28:57 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,19 +24,19 @@ int main(int argc, char **argv)
 	if (argc == 1 || (argc ==2 && !argv[1][0]))
 		return (1);
 	else if (argc == 2)
-		argv = split(argv[1], ' ');
-	make_stack_a(&a argv + 1);
-	if (!stack_sorted(a))
-	{
-		if (stack_len(a) == 2)
-			sa(&a, false);
-		else if (stack_len(a) == 3)
-			sort_three(&a);
-		else
-			sort(&a, &b);
-	}
-	free_stack(&a);
-	return (0);
+	// 	argv = split(argv[1], ' ');
+	// make_stack_a(&a argv + 1);
+	// if (!stack_sorted(a))
+	// {
+	// 	if (stack_len(a) == 2)
+	// 		sa(&a, false);
+	// 	else if (stack_len(a) == 3)
+	// 		sort_three(&a);
+	// 	else
+	// 		sort(&a, &b);
+	// }
+	// free_stack(&a);
+	// return (0);
 }
 
 // int partitions (int[] start, int[] end, int[] array)
