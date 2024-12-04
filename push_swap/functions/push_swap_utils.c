@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 13:38:20 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 13:37:49 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 14:05:03 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,28 +26,44 @@ int	stack_length(t_stack *stack)
 	}
 	return (length);
 }
-//allocate memory for the element using the passed value
-//store value and make the next position NULL for end of list/unlinked nodespace
-//return the newly made node
-//repeat in loop to create nodes for all numbers in the stack.
-t_stack	*create_node(int value)
-{
-	t_stack	*node;
 
-	node = (t_stack *)malloc(sizeof(t_stack));
-	if (!node)
+t_stack	*find_last_node(t_stack *head)
+{
+	if (!head)
 		return (NULL);
-	node->value = value;
-	node->next = NULL;
-	return (node);
+	while (head->next)
+		head = head->next;
+	return (head);
 }
 
-t_stack	*make_stack_a(void)
+t_stack	*smallest_element(t_stack *head)
 {
-	t_stack	*a;
+	t_stack	*smallest;
 
-	a = create_node(2);
-	a->next = create_node(1);
-	a->next->next = create_node(3);
-	return (a);
+	if (!head)
+		return (NULL);
+	smallest = head;
+	while (head)
+	{
+		if (head->number < smallest->number)
+			smallest = head;
+		head = head->next;
+	}
+	return (smallest);
+}
+
+t_stack	*largest_element(t_stack *head)
+{
+	t_stack	*largest;
+
+	if (!head)
+		return (NULL);
+	largest = head;
+	while (head)
+	{
+		if (head->number > largest->number)
+			largest = head;
+		head = head->next;
+	}
+	return (largest);
 }

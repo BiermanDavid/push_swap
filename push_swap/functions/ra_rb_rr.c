@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:05:21 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 10:40:56 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 14:06:14 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	rotate_b(t_stack **b, bool print)
 
 void	rotate_both(t_stack **a, t_stack **b)
 {
-	rotate_a(a);
-	rotate_b(b);
+	rotate_a(a, b);
+	rotate_b(b, a);
 	ft_printf("rr\n");
 }

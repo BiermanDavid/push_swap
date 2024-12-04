@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/02 14:58:53 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/03 13:23:02 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 14:05:19 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 typedef struct s_stack
 {
-	// int					number;
+	int					number;
 	// int					index;
 	// int					cost;
 	// bool				above_middle;
@@ -31,10 +31,16 @@ typedef struct s_stack
 //handle errors
 
 //t_stack initiation
+t_stack	*make_stack_a(void);
 
 //node initiation
+t_stack	*create_node(int value);
 
 //t_stack utils
+int		stack_length(t_stack *stack);
+t_stack	*find_last_node(t_stack *head);
+t_stack	*smallest_element(t_stack *head);
+t_stack	*largest_element(t_stack *head);
 
 //swaps
 void	swap_a(t_stack **a);
