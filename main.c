@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.c                                        :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 15:05:28 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/03 13:35:57 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 15:00:56 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../libft/libft.h"
-#include "../push_swap/push_swap.h"
+#include "push_swap/push_swap.h"
 
 int main(int argc, char **argv)
 {
@@ -21,10 +21,8 @@ int main(int argc, char **argv)
 	a = NULL;
 	b = NULL;
 
-	
 	if (argc == 1 || (argc ==2 && !argv[1][0]))
 		return (1);
-	else if (argc == 2)
 	return (0);
 }
 

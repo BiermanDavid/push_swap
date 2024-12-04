@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:05:21 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 14:06:14 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 14:48:13 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 //node at end is filled with the number in temp
 //first is incremented to the next position a = first->next
 //head is detached and set to null first->next = null
-void	rotate_a(t_stack **a, bool print)
+void	rotate_a(t_stack **a)
 {
 	t_stack	*first;
 	t_stack	*temp;
@@ -36,7 +36,7 @@ void	rotate_a(t_stack **a, bool print)
 	ft_printf("ra\n");
 }
 
-void	rotate_b(t_stack **b, bool print)
+void	rotate_b(t_stack **b)
 {
 	t_stack	*first;
 	t_stack	*temp;
@@ -55,7 +55,7 @@ void	rotate_b(t_stack **b, bool print)
 
 void	rotate_both(t_stack **a, t_stack **b)
 {
-	rotate_a(a, b);
-	rotate_b(b, a);
+	rotate_a(a);
+	rotate_b(b);
 	ft_printf("rr\n");
 }

@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:11:41 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 13:25:23 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 14:48:34 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	rev_rotate_a(t_stack **a)
 	temp->next = *a;
 	*a = temp;
 	previous->next = NULL;
-	printf("rra\n");
+	ft_printf("rra\n");
 }
 
 void	rev_rotate_b(t_stack **b)
@@ -59,7 +59,7 @@ void	rev_rotate_b(t_stack **b)
 	temp->next = *b;
 	*b = temp;
 	previous->next = NULL;
-	printf("rrb\n");
+	ft_printf("rrb\n");
 }
 
 void	rev_rotate_both(t_stack **a, t_stack **b)

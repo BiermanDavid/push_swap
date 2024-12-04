@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 13:38:20 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 14:05:03 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 14:39:59 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,3 +67,4 @@ t_stack	*largest_element(t_stack *head)
 	}
 	return (largest);
 }
+//check if stack already sorted.
