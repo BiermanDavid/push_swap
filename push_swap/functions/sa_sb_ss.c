@@ -6,12 +6,18 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:11:32 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/03 13:04:20 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 13:32:47 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "../libft/libft.h"
+
+//first stores head of stack
+//second set as the position after
+//first->next = second->next skips the second node and points to the third node.
+//second is linked to the new head position
+//update stack head so that it points to second, completing the swap.
 
 void	swap_a(t_stack **a)
 {
