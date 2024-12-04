@@ -1,7 +1,3 @@
 {
-	"files.associations": {
-		"utility": "c",
-		"memory": "c",
-		"algorithm": "c"
-	}
+	"makefile.configureOnOpen": false
 }

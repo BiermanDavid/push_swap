@@ -6,7 +6,7 @@
 #    By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/25 14:54:32 by dabierma          #+#    #+#              #
-#    Updated: 2024/12/04 15:01:26 by dabierma         ###   ########.fr        #
+#    Updated: 2024/12/04 19:12:15 by dabierma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,29 +15,32 @@ CC = gcc
 CFLAGS = -Wall -Werror -Wextra
 
 # Directories
-LIBFT_DIR = ./libft
-PUSH_SWAP_DIR = ./push_swap
+LIBFT_DIR = libft
+PUSH_SWAP_DIR = push_swap
 LIBFT = $(LIBFT_DIR)/libft.a
-INCLDUES = -I$(LIBFT_DIR) -I$(PUSH_SWAP_DIR)
+PUSH_SWAP = $(PUSH_SWAP_DIR)/push_swap.a
+
+# Headers
+INCLUDES = -I$(LIBFT_DIR) -I.
 
 # Source and Object files
-SRC =  main.c
+SRC =  main.c	
 OBJ = $(SRC:.c=.o)
 NAME = run_program
 
 # Target
-all: $(LIBFT) $(NAME) push_swap_build
+all: $(LIBFT) $(PUSH_SWAP) $(NAME) 
 
 # Build libft
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 # Build Push_Swap
-push_swap_build:
+$(PUSH_SWAP):
 	$(MAKE) -C $(PUSH_SWAP_DIR)
 
 # Compile and link
-$(NAME): $(OBJ) $(LIBFT)
-	$(CC) $(CFLAGS) $(INCLUDES) $(OBJ) -o $(NAME) $(LIBFT)
+$(NAME): $(OBJ) $(LIBFT) $(PUSH_SWAP)
+	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(PUSH_SWAP) -o $(NAME)
 
 # Compile rule
 %.o: %.c
@@ -57,3 +60,5 @@ fclean: clean
 
 # rebuild
 re: fclean all
+
+.PHONY: all clean fclean re

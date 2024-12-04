@@ -6,23 +6,44 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 15:05:28 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 15:00:56 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 19:09:44 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../libft/libft.h"
+#include "libft/libft.h"
 #include "push_swap/push_swap.h"
 
 int main(int argc, char **argv)
 {
 	t_stack	*a;
 	t_stack	*b;
+	t_stack	*temp_a;
+	t_stack	*temp_b;
+	int		length;
 
 	a = NULL;
 	b = NULL;
 
-	if (argc == 1 || (argc ==2 && !argv[1][0]))
+	if (argc <= 1)
 		return (1);
+	a = make_stack_a(argc, argv);
+	length = stack_length(a);
+	if (length == 2)
+		sort_two(&a);
+	// else if (length == 3)
+	// 	sort_three(&a);
+	while (a)
+	{
+		temp_a = a;
+		a = a->next;
+		free(temp_a);
+	}
+	while (b)
+	{
+		temp_b = b;
+		b = b->next;
+		free(temp_b);
+	}
 	return (0);
 }
 

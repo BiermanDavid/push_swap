@@ -6,19 +6,21 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:05:21 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 14:48:13 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 16:25:22 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "../libft/libft.h"
 
-//edge case for if stack is empty or only contains one element
-//save top element to a first variable
-//temp = temp->next; is temp++ until end of list
-//node at end is filled with the number in temp
-//first is incremented to the next position a = first->next
-//head is detached and set to null first->next = null
+/**
+ * edge case for if stack is empty or only contains one element
+ * save top element to a first variable
+ * temp = temp->next; is temp++ until end of list
+ * node at end is filled with the number in temp
+ * first is incremented to the next position a = first->next
+ * head is detached and set to null first->next = null
+ */
 void	rotate_a(t_stack **a)
 {
 	t_stack	*first;

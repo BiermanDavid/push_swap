@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 13:56:51 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 14:05:40 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 18:32:44 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,19 @@ t_stack	*create_node(int value)
 	return (node);
 }
 
-t_stack	*make_stack_a(void)
+t_stack	*make_stack_a(int argc, char **argv)
 {
 	t_stack	*a;
+	t_stack	*new_node;
+	int		index;
 
-	a = create_node(2);
-	a->next = create_node(1);
-	a->next->next = create_node(3);
+	index = argc -1;
+	while (index > 0)
+	{
+		new_node = create_node(ft_atoi(argv[index]));
+		new_node->next = a;
+		a = new_node;
+		index--;
+	}
 	return (a);
 }

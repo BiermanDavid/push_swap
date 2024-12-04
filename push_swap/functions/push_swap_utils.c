@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 13:38:20 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 14:39:59 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 18:35:37 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,4 +67,20 @@ t_stack	*largest_element(t_stack *head)
 	}
 	return (largest);
 }
+
 //check if stack already sorted.
+//check from start to finish with loop, if stack > next
+//if this is true, return 1
+//if at any point, return 0.
+int	check_if_sorted(t_stack *stack)
+{
+	if (!stack || !(stack->next))
+		return (1);
+	while (stack->next)
+	{
+		if (stack->number > stack->next->number)
+			return (0);
+		stack = stack->next;
+	}
+	return (1);
+}

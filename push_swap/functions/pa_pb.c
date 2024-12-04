@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:05:07 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/03 14:23:16 by dabierma         ###   ########.fr       */
+/*   Updated: 2024/12/04 15:57:46 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	push_a(t_stack **a, t_stack **b)
 
 	if (!b || !(*b))
 		return ;
-	temp = *b; 
+	temp = *b;
 	*b = (*b)->next;
 	temp->next = *a;
 	*a = temp;
