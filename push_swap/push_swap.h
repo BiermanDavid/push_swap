@@ -6,20 +6,29 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/02 14:58:53 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 19:17:58 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/02/18 15:04:51 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# define MIN (-2147483648)
+# define MAX 2147483647
+
 # include "../libft/libft.h"
+# include <stdbool.h>
 
 typedef struct s_stack
 {
 	int					number;
+	int					index;
+	int					cost;
+	bool				median;
+	bool				cheapest;
 	struct s_stack		*next;
 	struct s_stack		*previous;
+	struct s_stack		*target;
 }	t_stack;
 
 //handle errors
@@ -42,7 +51,7 @@ void	swap_a(t_stack **a);
 void	swap_b(t_stack **a);
 void	swap_both(t_stack **a, t_stack **b);
 //rotates
-void	rorate_a(t_stack **a);
+void	rotate_a(t_stack **a);
 void	rotate_b(t_stack **a);
 void	rotate_both(t_stack **a, t_stack **b);
 //reverse rotates
@@ -54,6 +63,7 @@ void	push_a(t_stack **a, t_stack **b);
 void	push_b(t_stack **a, t_stack **b);
 
 //algorythims
-t_stack	sort_two(t_stack **a);
+void	sort_two(t_stack **a);
+void	sort_three(t_stack **a);
 
 #endif

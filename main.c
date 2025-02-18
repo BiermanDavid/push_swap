@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 15:05:28 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 19:09:44 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/02/18 15:53:30 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,10 @@ int main(int argc, char **argv)
 	length = stack_length(a);
 	if (length == 2)
 		sort_two(&a);
-	// else if (length == 3)
-	// 	sort_three(&a);
+	else if (length == 3)
+		sort_three(&a);
+	// else
+	// 	sort_all(&a, &b);
 	while (a)
 	{
 		temp_a = a;
