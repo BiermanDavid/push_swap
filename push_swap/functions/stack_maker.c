@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 13:56:51 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 18:32:44 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/04 13:02:11 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ t_stack	*create_node(int value)
 	node = (t_stack *)malloc(sizeof(t_stack));
 	if (!node)
 		return (NULL);
-	node->number = value;
+	node->nbr = value;
 	node->next = NULL;
 	return (node);
 }
@@ -44,4 +44,22 @@ t_stack	*make_stack_a(int argc, char **argv)
 		index--;
 	}
 	return (a);
+}
+
+void	free_stacks(t_stack *a, t_stack *b)
+{
+	t_stack	*temp;
+
+	while (a)
+	{
+		temp = a;
+		a = a->next;
+		free(temp);
+	}
+	while (b)
+	{
+		temp = b;
+		b = b->next;
+		free(temp);
+	}
 }

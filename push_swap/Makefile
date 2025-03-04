@@ -6,10 +6,9 @@
 #    By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/04 14:44:32 by dabierma          #+#    #+#              #
-#    Updated: 2024/12/04 19:14:10 by dabierma         ###   ########.fr        #
+#    Updated: 2025/03/04 12:59:52 by dabierma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-
 
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
@@ -21,8 +20,8 @@ $(SRC_DIR)/rra_rrb_rrr.c \
 $(SRC_DIR)/sa_sb_ss.c \
 $(SRC_DIR)/stack_maker.c \
 $(SRC_DIR)/push_swap_utils.c \
-$(SRC_DIR)/sort.c \
-
+$(SRC_DIR)/basic_sort.c \
+$(SRC_DIR)/full_sort.c \
 
 OBJ = $(SRC:.c=.o)
 

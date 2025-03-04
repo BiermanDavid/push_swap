@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 13:38:20 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 18:35:37 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/04 13:10:14 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ t_stack	*smallest_element(t_stack *head)
 	smallest = head;
 	while (head)
 	{
-		if (head->number < smallest->number)
+		if (head->nbr < smallest->nbr)
 			smallest = head;
 		head = head->next;
 	}
@@ -61,7 +61,7 @@ t_stack	*largest_element(t_stack *head)
 	largest = head;
 	while (head)
 	{
-		if (head->number > largest->number)
+		if (head->nbr > largest->nbr)
 			largest = head;
 		head = head->next;
 	}
@@ -78,7 +78,7 @@ int	check_if_sorted(t_stack *stack)
 		return (1);
 	while (stack->next)
 	{
-		if (stack->number > stack->next->number)
+		if (stack->nbr > stack->next->nbr)
 			return (0);
 		stack = stack->next;
 	}
