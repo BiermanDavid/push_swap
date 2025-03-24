@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 15:05:28 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/04 13:25:37 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/24 22:21:52 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,18 @@ int	main(int argc, char **argv)
 
 	a = NULL;
 	b = NULL;
-	if (argc <= 1)
+	if (argc == 1 || (argc == 2 && !argv[1][0]))
 		return (1);
-	a = make_stack_a(argc, argv);
+	else if (argc == 2)
+		argv = ft_split(argv[1], ' ');
+	stack_init(&a, argv + 1, argc == 2);
 	length = stack_length(a);
 	if (length == 2)
 		sort_two(&a); 
-	if (length == 3)
+	else if (length == 3)
 		sort_three(&a);
+	else if (length == 4 || length == 5)
+		simple_sort(&a, &b);
 	else if (length > 5)
 		radix_sort(&a, &b);
 	free_stacks(a, b);

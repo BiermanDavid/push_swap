@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:05:21 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/04 13:10:17 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/24 22:57:42 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,16 @@ void	rotate_a(t_stack **a)
 	t_stack	*first;
 	t_stack	*temp;
 
-	if (!a || !(*a) || !((*a)-> next))
+	if (!a || !(*a) || !((*a)->next))
 		return ;
 	first = *a;
 	temp = *a;
 	while (temp->next)
 		temp = temp->next;
 	temp->next = first;
+	first->previous = temp;
 	*a = first->next;
+	(*a)->previous = NULL;
 	first->next = NULL;
 	ft_printf("ra\n");
 }
@@ -43,14 +45,16 @@ void	rotate_b(t_stack **b)
 	t_stack	*first;
 	t_stack	*temp;
 
-	if (!b || !(*b) || !((*b)-> next))
+	if (!b || !(*b) || !((*b)->next))
 		return ;
 	first = *b;
 	temp = *b;
 	while (temp->next)
 		temp = temp->next;
 	temp->next = first;
+	first->previous = temp;
 	*b = first->next;
+	(*b)->previous = NULL;
 	first->next = NULL;
 	ft_printf("rb\n");
 }

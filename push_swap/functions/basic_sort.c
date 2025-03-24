@@ -6,37 +6,78 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/04 11:07:09 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/04 13:21:42 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/24 22:54:40 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "../libft/libft.h"
 
-t_stack	sort_two(t_stack **a)
+static int	get_position(t_stack *stack, t_stack *target)
 {
-	if ((*a)->nbr > (*a)->next->nbr)
+	int	position;
+
+	position = 0;
+	while (stack)
+	{
+		if (stack == target)
+			return (position);
+		stack = stack->next;
+		position++;
+	}
+	return (-1);
+}
+
+void	sort_two(t_stack **a)
+{
+	if ((*a)->value > (*a)->next->value)
 		swap_a(a);
-	return (**a);
 }
 
 void	sort_three(t_stack **a)
 {
-	if ((*a)->nbr > (*a)->next->nbr && (*a)->nbr < (*a)->next->next->nbr)
+	int	first;
+	int	second;
+	int	third;
+
+	first = (*a)->value;
+	second = (*a)->next->value;
+	third = (*a)->next->next->value;
+	if (first > second && second > third)
+	{
 		swap_a(a);
-	else if ((*a)->nbr > (*a)->next->nbr && (*a)->nbr > (*a)->next->next->nbr)
-	{
-		rotate_a(a);
-		if ((*a)->nbr > (*a)->next->nbr)
-			swap_a(a);
+		rev_rotate_a(a);
 	}
-	else if ((*a)->nbr < (*a)->next->nbr)
+	else if (first > third && third > second)
+		rotate_a(a);
+	else if (second > first && first > third)
 	{
-		if ((*a)->next->nbr > (*a)->next->next->nbr)
+		swap_a(a);
+		rotate_a(a);
+	}
+	else if (second > third && third > first)
+		rev_rotate_a(a);
+	if (third > first && first > second)
+		swap_a(a);
+}
+
+void	simple_sort(t_stack **a, t_stack **b)
+{
+	int		size;
+	t_stack	*smallest;
+
+	size = stack_length(*a);
+	while (size > 3)
+	{
+		smallest = smallest_element(*a);
+		while (*a != smallest)
 		{
-			rev_rotate_a(a);
-			if ((*a)->nbr > (*a)->next->nbr)
-				swap_a(a);
+			if (get_position(*a, smallest) <= stack_length(*a) / 2)
+				rotate_a(a);
+			else
+				rev_rotate_a(a);
 		}
+		push_b(a, b);
+		size--;
 	}
 }

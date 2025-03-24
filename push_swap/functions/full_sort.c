@@ -6,55 +6,54 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/04 11:21:27 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/04 13:23:11 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/24 22:52:54 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "../libft/libft.h"
 
-void	radix_a(t_stack **a, t_stack **b)
+static int	calculate_max_bits(t_stack *stack)
 {
-	while (stack_length(*b) != 0)
-		push_a(a, b);
-}
+	int	max;
+	int	max_bits;
 
-void	radix_b(t_stack **a, t_stack **b, int bit_position)
-{
-	int	size;
-	int	index;
-
-	size = stack_length(*a);
-	index = 0;
-	while (index < size)
+	max = 0;
+	max_bits = 0;
+	while (stack)
 	{
-		if (((*a)->nbr >> bit_position) & 1)
-			rotate_a(a);
-		else
-			push_b(a, b);
-		index++;
+		if (stack->value > max)
+			max = stack->value;
+		stack = stack->next;
 	}
+	while ((max >> max_bits) != 0)
+		max_bits++;
+	return (max_bits);
 }
 
 void	radix_sort(t_stack **a, t_stack **b)
 {
 	int	max_bits;
-	int	max_nbr;
-	int	index;
+	int	size;
+	int	i;
+	int	j;
 
-	if (check_if_sorted(*a))
-		return ;
-	max_nbr = largest_element(*a)->nbr;
-	max_bits = 0;
-	while ((max_nbr >> max_bits) != 0)
-		max_bits++;
-	index = 0;
-	while (index < max_bits)
+	size = stack_length(*a);
+	max_bits = calculate_max_bits(*a);
+	i = 0;
+	while (i < max_bits)
 	{
-		radix_b(a, b, index);
-		radix_a(a, b);
-		if (check_if_sorted(*a))
-			break ;
-		index++;
+		j = 0;
+		while (j < size)
+		{
+			if ((((*a)->value >> i) & 1) == 0)
+				push_b(a, b);
+			else
+				rotate_a(a);
+			j = j + 1;
+		}
+		while (*b)
+			push_a(a, b);
+		i = i + 1;
 	}
 }
