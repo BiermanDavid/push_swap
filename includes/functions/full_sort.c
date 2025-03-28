@@ -6,13 +6,20 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/04 11:21:27 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/28 13:54:23 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 17:04:29 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "../libft/libft.h"
 
+/**
+ * find largest nbr in the stack
+ * count how many bits are needed to represent it
+ * shift the nbr right bit by bit
+ * increment bit count until nbr becomes 0
+ * return total count of bits
+ */
 static int	calculate_max_bits(t_stack *stack)
 {
 	int	max;
@@ -31,6 +38,13 @@ static int	calculate_max_bits(t_stack *stack)
 	return (max_bits);
 }
 
+/**
+ * find largest amount of bits needed for biggest nbr
+ * process one bit at a time from least to most significant
+ * if bit is 0, push to b
+ * if its 1 rotate to bottom of a
+ * push eveything from b to a and repeat
+ */
 void	radix_sort(t_stack **a, t_stack **b)
 {
 	int	max_bits;
