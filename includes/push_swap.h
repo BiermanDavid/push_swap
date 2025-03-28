@@ -6,11 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/02 14:58:53 by dabierma          #+#    #+#             */
-<<<<<<< HEAD:push_swap/push_swap.h
-/*   Updated: 2025/02/18 15:04:51 by dabierma         ###   ########.fr       */
-=======
-/*   Updated: 2025/03/28 14:04:36 by dabierma         ###   ########.fr       */
->>>>>>> master:includes/push_swap.h
+/*   Updated: 2025/03/28 15:24:21 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +18,11 @@
 
 # include "../libft/libft.h"
 # include <stdbool.h>
-<<<<<<< HEAD:push_swap/push_swap.h
-
-typedef struct s_stack
-{
-	int					number;
-	int					index;
-	int					cost;
-	bool				median;
-	bool				cheapest;
-=======
 # include <limits.h>
 
 typedef struct s_stack
 {
 	int					value;
->>>>>>> master:includes/push_swap.h
 	struct s_stack		*next;
 	struct s_stack		*previous;
 	struct s_stack		*target;
@@ -57,11 +42,7 @@ int		check_if_sorted(t_stack *stack);
 void	swap_a(t_stack **a);
 void	swap_b(t_stack **a);
 void	swap_both(t_stack **a, t_stack **b);
-<<<<<<< HEAD:push_swap/push_swap.h
-//rotates
-=======
 //ra_rb_rr.c Rotate Utils
->>>>>>> master:includes/push_swap.h
 void	rotate_a(t_stack **a);
 void	rotate_b(t_stack **a);
 void	rotate_both(t_stack **a, t_stack **b);
@@ -72,13 +53,6 @@ void	rev_rotate_both(t_stack **a, t_stack **b);
 //pa_pb.c Push Utils
 void	push_a(t_stack **a, t_stack **b);
 void	push_b(t_stack **a, t_stack **b);
-<<<<<<< HEAD:push_swap/push_swap.h
-
-//algorythims
-void	sort_two(t_stack **a);
-void	sort_three(t_stack **a);
-
-=======
 //basic_sort.c Small Stack Sorting Utils
 void	sort_two(t_stack **a);
 void	sort_three(t_stack **a);
@@ -91,5 +65,4 @@ int		check_out_of_range(char **args);
 int		check_non_numeric(char **args);
 void	validate_args(char **args);
 int		argument_handler(int argc, char **argv, t_stack **a);
->>>>>>> master:includes/push_swap.h
 #endif
