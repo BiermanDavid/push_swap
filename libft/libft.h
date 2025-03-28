@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/08 11:30:07 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 18:49:40 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:34:33 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # endif
 
 int		ft_atoi(const char *str);
+long	ft_atol(const char *s);
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isprint(int c);
@@ -57,6 +58,7 @@ void	ft_putnbr_fd(int n, int fd);
 char	*ft_itoa(int n);
 void	ft_striteri(char *s, void (*f)(unsigned int,	char*));
 char	**ft_split(char const	*s, char c);
+void	ft_free_split(char **split);
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 // printf starts here
 int		ft_printf(const char *format, ...);

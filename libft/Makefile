@@ -6,7 +6,7 @@
 #    By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/10/21 10:23:43 by dabierma          #+#    #+#              #
-#    Updated: 2024/12/03 10:59:33 by dabierma         ###   ########.fr        #
+#    Updated: 2025/03/28 13:40:17 by dabierma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,6 +56,8 @@ $(SRC_DIR)/ft_print_nbr.c \
 $(SRC_DIR)/ft_print_unsigned.c \
 $(SRC_DIR)/ft_print_ptr.c \
 $(SRC_DIR)/get_next_line.c \
+$(SRC_DIR)/ft_free_split.c \
+$(SRC_DIR)/ft_atol.c \
 
 OBJ = $(SRC:.c=.o)
 

@@ -6,97 +6,92 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/18 15:17:46 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/25 04:43:29 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:41:23 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int		ft_count_words(char const *str, char c);
-static size_t	ft_strlen_custom(char *s, char c);
-static void		ft_free_all_substrs(char **strs, int count);
-static char		**ft_fill_substrs(char **strs, char *s, int nb_words, char c);
+static int	make_memory(char **substring_array, int position, size_t size);
+static int	count_substrings(char const *s, char delimeter);
+static int	fill_substr(char **substring_array, char const *s, char delimeter);
+
+static int	fill_substr(char **substring_array, char const *s, char delimeter)
+{
+	size_t	wc;
+	int		inside_word;
+
+	wc = 0;
+	inside_word = 0;
+	while (*s)
+	{
+		if (*s == delimeter)
+			inside_word = 0;
+		else if (!inside_word)
+		{
+			inside_word = 1;
+			wc++;
+		}
+		s++;
+	}
+	return (wc);
+}
+
+static int	count_substrings(char const *s, char delimeter)
+{
+	size_t	word_count;
+	int		inside_word;
+
+	word_count = 0;
+	inside_word = 0;
+	while (*s)
+	{
+		if (*s == delimeter)
+		{
+			inside_word = 0;
+		}
+		else if (!inside_word)
+		{
+			inside_word = 1;
+			word_count++;
+		}
+		s++;
+	}
+	return (word_count);
+}
+
+static int	make_memory(char **substring_array, int position, size_t size)
+{
+	substring_array[position] = malloc(size);
+	if (substring_array[position] == NULL)
+	{
+		while (position > 0)
+		{
+			free(substring_array[--position]);
+			substring_array[position] = NULL;
+		}
+		free(substring_array);
+		return (1);
+	}
+	return (0);
+}
 
 char	**ft_split(char const *s, char c)
 {
-	char	**strs;
-	int		nb_words;
+	size_t	word_count;
+	char	**substring_array;
 
-	if (!s)
+	if (s == NULL)
 		return (NULL);
-	nb_words = ft_count_words(s, c);
-	strs = ft_calloc(nb_words + 1, sizeof(char *));
-	if (!strs)
+	word_count = count_substrings(s, c);
+	substring_array = malloc((word_count + 1) * sizeof(char *));
+	if (substring_array == NULL)
 		return (NULL);
-	strs = ft_fill_substrs(strs, (char *)s, nb_words, c);
-	return (strs);
-}
-
-static char	**ft_fill_substrs(char **strs, char *s, int nb_words, char c)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	j = 0;
-	while (i < nb_words)
+	substring_array[word_count] = NULL;
+	if (fill_substr(substring_array, s, c))
 	{
-		if (s[j] != c)
-		{
-			strs[i] = ft_substr(s, j, ft_strlen_custom(s + j, c));
-			if (!strs[i])
-			{
-				ft_free_all_substrs(strs, nb_words);
-				return (NULL);
-			}
-			i++;
-			while (s[j] && s[j] != c)
-				j++;
-		}
-		j++;
+		ft_free_split(substring_array);
+		return (NULL);
 	}
-	strs[i] = 0;
-	return (strs);
-}
-
-static int	ft_count_words(char const *str, char c)
-{
-	int	count;
-
-	count = 0;
-	while (*str)
-	{
-		if (*str != c)
-		{
-			count++;
-			while (*str && *str != c)
-				str++;
-		}
-		else
-			str++;
-	}
-	return (count);
-}
-
-static size_t	ft_strlen_custom(char *s, char c)
-{
-	size_t	size;
-
-	size = 0;
-	while (s[size] && s[size] != c)
-		size++;
-	return (size);
-}
-
-static void	ft_free_all_substrs(char **strs, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		free(strs[i]);
-		i++;
-	}
-	free(strs);
+	return (substring_array);
 }
