@@ -6,14 +6,14 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/02 14:58:53 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/28 15:24:21 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 16:24:39 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# define MIN (-2147483648)
+# define MIN -2147483648
 # define MAX 2147483647
 
 # include "../libft/libft.h"
