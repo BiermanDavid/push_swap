@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/18 15:17:46 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/28 13:41:23 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:45:11 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,23 +18,27 @@ static int	fill_substr(char **substring_array, char const *s, char delimeter);
 
 static int	fill_substr(char **substring_array, char const *s, char delimeter)
 {
-	size_t	wc;
-	int		inside_word;
+	size_t	len;
+	int		index;
 
-	wc = 0;
-	inside_word = 0;
+	index = 0;
 	while (*s)
 	{
-		if (*s == delimeter)
-			inside_word = 0;
-		else if (!inside_word)
+		len = 0;
+		while (*s == delimeter)
+			s++;
+		while (s[len] && s[len] != delimeter)
+			len++;
+		if (len > 0)
 		{
-			inside_word = 1;
-			wc++;
+			if (make_memory(substring_array, index, len + 1))
+				return (1);
+			ft_strlcpy(substring_array[index], s, len + 1);
+			index++;
 		}
-		s++;
+		s = s + len;
 	}
-	return (wc);
+	return (0);
 }
 
 static int	count_substrings(char const *s, char delimeter)

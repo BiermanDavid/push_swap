@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/02 14:58:53 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/24 22:55:02 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:04:36 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,18 +20,12 @@
 typedef struct s_stack
 {
 	int					value;
-	int					current_position;
-	int					final_index;
-	int					push_price;
-	bool				above_median;
-	bool				cheapest;
-	// struct s_stack		target_node;
 	struct s_stack		*next;
 	struct s_stack		*previous;
 }	t_stack;
 
 //stack_maker.c Stack Initation & free Utils
-void	stack_init(t_stack **stack, char **args, int is_split);
+void	stack_init(t_stack **stack, char **args);
 void	append_node(t_stack **stack, int nbr);
 void	free_stacks(t_stack *a, t_stack *b);
 //push_swap_utils.c t_stack Utils
@@ -58,7 +52,13 @@ void	push_b(t_stack **a, t_stack **b);
 //basic_sort.c Small Stack Sorting Utils
 void	sort_two(t_stack **a);
 void	sort_three(t_stack **a);
-void	simple_sort(t_stack **a, t_stack **b);
+void	sort_small(t_stack **a, t_stack **b);
 //full_sort.c Radix Sort function
 void	radix_sort(t_stack **a, t_stack **b);
+//error.c Error handling for Arguments
+int		check_duplicates(char **args);
+int		check_out_of_range(char **args);
+int		check_non_numeric(char **args);
+void	validate_args(char **args);
+int		argument_handler(int argc, char **argv, t_stack **a);
 #endif

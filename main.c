@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/25 15:05:28 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/28 13:25:44 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 14:05:17 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	main(int argc, char **argv)
 	b = NULL;
 	if (argc == 1 || (argc == 2 && !argv[1][0]))
 		return (1);
-	if (!argument_handler(argc, argv, &a));
+	if (!argument_handler(argc, argv, &a))
 		return (1);
 	length = stack_length(a);
 	if (length == 2)
@@ -31,7 +31,7 @@ int	main(int argc, char **argv)
 	else if (length == 3)
 		sort_three(&a);
 	else if (length == 4 || length == 5)
-		simple_sort(&a, &b);
+		sort_small(&a, &b);
 	else if (length > 5)
 		radix_sort(&a, &b);
 	if (a || b)

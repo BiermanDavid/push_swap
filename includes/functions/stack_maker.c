@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 13:56:51 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/25 03:49:42 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:57:42 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,50 +19,22 @@
 //repeat in loop to create nodes for all numbers in the stack.
 void	append_node(t_stack **stack, int nbr)
 {
-	t_stack	*node;
-	t_stack	*last_node;
+	t_stack	*new_node;
+	t_stack	*temp;
 
-	if (NULL == stack)
-		return ;
-	node = malloc(sizeof(t_stack));
-	if (NULL == node)
-		return ;
-	node->next = NULL;
-	node->value = nbr;
-	if (NULL == *stack)
-	{
-		*stack = node;
-		node->previous = NULL;
-	}
+	new_node = malloc(sizeof(t_stack));
+	if (!new_node)
+		exit(1);
+	new_node->value = nbr;
+	new_node->next = NULL;
+	if (*stack == NULL)
+		*stack = new_node;
 	else
 	{
-		last_node = find_last_node(*stack);
-		last_node->next = node;
-		node->previous = last_node;
-	}
-}
-
-void	stack_init(t_stack **stack, char **args, int is_split)
-{
-	int	i;
-	int	nbr;
-
-	i = 0;
-	while (args[i])
-	{
-		nbr = ft_atoi(args[i]);
-		append_node(stack, nbr);
-		i++;
-	}
-	if (is_split)
-	{
-		i = 0;
-		while (args[i])
-		{
-			free(args[i]);
-			i++;
-		}
-		free(args);
+		temp = *stack;
+		while (temp->next)
+			temp = temp->next;
+		temp->next = new_node;
 	}
 }
 
@@ -81,5 +53,19 @@ void	free_stacks(t_stack *a, t_stack *b)
 		temp = b;
 		b = b->next;
 		free(temp);
+	}
+}
+
+void	stack_init(t_stack **stack, char **args)
+{
+	int	i;
+	int	nbr;
+
+	i = 0;
+	while (args[i])
+	{
+		nbr = ft_atoi(args[i]);
+		append_node(stack, nbr);
+		i++;
 	}
 }

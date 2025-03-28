@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/04 11:07:09 by dabierma          #+#    #+#             */
-/*   Updated: 2025/03/24 22:54:40 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:52:16 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,17 +51,18 @@ void	sort_three(t_stack **a)
 	else if (first > third && third > second)
 		rotate_a(a);
 	else if (second > first && first > third)
-	{
-		swap_a(a);
-		rotate_a(a);
-	}
-	else if (second > third && third > first)
 		rev_rotate_a(a);
-	if (third > first && first > second)
+	else if (second > third && third > first)
+	{
+		rotate_a(a);
+		swap_a(a);
+		rev_rotate_a(a);
+	}
+	else if (third > first && first > second)
 		swap_a(a);
 }
 
-void	simple_sort(t_stack **a, t_stack **b)
+void	sort_small(t_stack **a, t_stack **b)
 {
 	int		size;
 	t_stack	*smallest;
@@ -80,4 +81,7 @@ void	simple_sort(t_stack **a, t_stack **b)
 		push_b(a, b);
 		size--;
 	}
+	sort_three(a);
+	while (*b)
+		push_a(a, b);
 }

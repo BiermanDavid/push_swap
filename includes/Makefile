@@ -6,7 +6,7 @@
 #    By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/04 14:44:32 by dabierma          #+#    #+#              #
-#    Updated: 2025/03/04 12:59:52 by dabierma         ###   ########.fr        #
+#    Updated: 2025/03/28 14:02:50 by dabierma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,7 @@ $(SRC_DIR)/stack_maker.c \
 $(SRC_DIR)/push_swap_utils.c \
 $(SRC_DIR)/basic_sort.c \
 $(SRC_DIR)/full_sort.c \
+$(SRC_DIR)/error.c \
 
 OBJ = $(SRC:.c=.o)
 
