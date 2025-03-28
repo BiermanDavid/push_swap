@@ -6,7 +6,7 @@
 #    By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/25 14:54:32 by dabierma          #+#    #+#              #
-#    Updated: 2024/12/04 19:12:15 by dabierma         ###   ########.fr        #
+#    Updated: 2025/03/25 03:36:25 by dabierma         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CFLAGS = -Wall -Werror -Wextra
 
 # Directories
 LIBFT_DIR = libft
-PUSH_SWAP_DIR = push_swap
+PUSH_SWAP_DIR = includes
 LIBFT = $(LIBFT_DIR)/libft.a
 PUSH_SWAP = $(PUSH_SWAP_DIR)/push_swap.a
 
@@ -26,7 +26,7 @@ INCLUDES = -I$(LIBFT_DIR) -I.
 # Source and Object files
 SRC =  main.c	
 OBJ = $(SRC:.c=.o)
-NAME = run_program
+NAME = push_swap
 
 # Target
 all: $(LIBFT) $(PUSH_SWAP) $(NAME) 

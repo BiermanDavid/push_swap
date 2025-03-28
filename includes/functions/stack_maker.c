@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 13:56:51 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 18:32:44 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/28 13:57:42 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,31 +17,55 @@
 //store value and make the next position NULL for end of list/unlinked nodespace
 //return the newly made node
 //repeat in loop to create nodes for all numbers in the stack.
-t_stack	*create_node(int value)
+void	append_node(t_stack **stack, int nbr)
 {
-	t_stack	*node;
+	t_stack	*new_node;
+	t_stack	*temp;
 
-	node = (t_stack *)malloc(sizeof(t_stack));
-	if (!node)
-		return (NULL);
-	node->number = value;
-	node->next = NULL;
-	return (node);
+	new_node = malloc(sizeof(t_stack));
+	if (!new_node)
+		exit(1);
+	new_node->value = nbr;
+	new_node->next = NULL;
+	if (*stack == NULL)
+		*stack = new_node;
+	else
+	{
+		temp = *stack;
+		while (temp->next)
+			temp = temp->next;
+		temp->next = new_node;
+	}
 }
 
-t_stack	*make_stack_a(int argc, char **argv)
+void	free_stacks(t_stack *a, t_stack *b)
 {
-	t_stack	*a;
-	t_stack	*new_node;
-	int		index;
+	t_stack	*temp;
 
-	index = argc -1;
-	while (index > 0)
+	while (a)
 	{
-		new_node = create_node(ft_atoi(argv[index]));
-		new_node->next = a;
-		a = new_node;
-		index--;
+		temp = a;
+		a = a->next;
+		free(temp);
 	}
-	return (a);
+	while (b)
+	{
+		temp = b;
+		b = b->next;
+		free(temp);
+	}
+}
+
+void	stack_init(t_stack **stack, char **args)
+{
+	int	i;
+	int	nbr;
+
+	i = 0;
+	while (args[i])
+	{
+		nbr = ft_atoi(args[i]);
+		append_node(stack, nbr);
+		i++;
+	}
 }

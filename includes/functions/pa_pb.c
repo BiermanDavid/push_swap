@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:05:07 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 15:57:46 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/24 22:27:11 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,13 @@ void	push_a(t_stack **a, t_stack **b)
 		return ;
 	temp = *b;
 	*b = (*b)->next;
+	if (*b)
+		(*b)->previous = NULL;
 	temp->next = *a;
+	if (*a)
+		(*a)->previous = temp;
 	*a = temp;
-	ft_printf("pa\\n");
+	ft_printf("pa\n");
 }
 
 void	push_b(t_stack **a, t_stack **b)
@@ -34,7 +38,11 @@ void	push_b(t_stack **a, t_stack **b)
 		return ;
 	temp = *a;
 	*a = (*a)->next;
+	if (*a)
+		(*a)->previous = NULL;
 	temp->next = *b;
+	if (*b)
+		(*b)->previous = temp;
 	*b = temp;
-	ft_printf("pb\\n");
+	ft_printf("pb\n");
 }

@@ -6,7 +6,7 @@
 /*   By: dabierma <dabierma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 11:11:32 by dabierma          #+#    #+#             */
-/*   Updated: 2024/12/04 18:46:51 by dabierma         ###   ########.fr       */
+/*   Updated: 2025/03/24 22:48:50 by dabierma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,16 @@ void	swap_a(t_stack **a)
 	t_stack	*first;
 	t_stack	*second;
 
-	if (!a || !(a) || !((*a)-> next))
+	if (!a || !(*a) || !((*a)->next))
 		return ;
 	first = *a;
 	second = first->next;
 	first->next = second->next;
+	if (first->next)
+		first->next->previous = first;
 	second->next = first;
+	second->previous = NULL;
+	first->previous = second;
 	*a = second;
 	ft_printf("sa\n");
 }
